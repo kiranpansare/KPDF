@@ -1,0 +1,29 @@
+{
+    "project_name": "TEST",
+    "delimiter": "|",
+    "steps": [
+        {
+            "action": "append_columns",
+            "columns": [
+                "INVOICE_NO",
+                "STATUS"
+            ],
+            "separator": " ",
+            "new_col_name": "INVOICE_NO & STATUS"
+        },
+        {
+            "action": "drop_columns",
+            "columns": [
+                "INVOICE_NO",
+                "STATUS"
+            ]
+        },
+        {
+            "action": "math_operation",
+            "col1": "CGST_AMT",
+            "col2": "SGST_AMT",
+            "operation": "Add (+)",
+            "new_col_name": "TOTAL_GST (CGST & SGST)"
+        }
+    ]
+}
